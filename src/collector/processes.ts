@@ -27,7 +27,11 @@ export async function listProcessGroups(filter?: string): Promise<ProcessGroup[]
     throw new Error(result.stderr.trim() || result.error || "Unable to list processes with ps.");
   }
 
-  const rawProcesses = result.stdout
+  return parseProcessGroups(result.stdout, filter);
+}
+
+export function parseProcessGroups(output: string, filter?: string): ProcessGroup[] {
+  const rawProcesses = output
     .split("\n")
     .map((line) => parsePsLine(line))
     .filter((process): process is RawProcess => process !== null);
@@ -219,7 +223,7 @@ function resolveOwningProcess(process: RawProcess, byPid: Map<number, RawProcess
   let cursor = byPid.get(process.ppid) ?? null;
   while (cursor) {
     if (cursor.bundlePath) {
-      return cursor;
+      return isLikelyHelper(process.name) ? cursor : process;
     }
 
     if (isLikelyHelper(process.name)) {
