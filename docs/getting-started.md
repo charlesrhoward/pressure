@@ -7,7 +7,7 @@ This guide covers the standalone macOS binary and running Pressure from source.
 On macOS (Apple Silicon or Intel), run:
 
 ```sh
-curl --proto '=https' --tlsv1.2 -fsSL https://pressure-releases.hvm-strategies.workers.dev/install.sh | sh
+curl --proto '=https' --tlsv1.2 -fsSL https://pressure.sh/install.sh | sh
 ```
 
 The standalone binary does not require Bun or Zig. The installer verifies its SHA-256 digest and installs it in `~/.local/bin`; set `PRESSURE_INSTALL_DIR` to use another directory.
