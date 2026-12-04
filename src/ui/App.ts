@@ -81,7 +81,7 @@ const PROCESS_TEXT_WIDTH = 56;
 // Border, vertical padding, and the search row consume panel rows before the process list starts.
 const PROCESS_PANEL_STATIC_ROWS = 5;
 const ROOT_VERTICAL_PADDING_ROWS = 2;
-const ROOT_VERTICAL_GAP_ROWS = 4;
+const MIN_BODY_PANEL_HEIGHT = 8;
 const MAX_PROCESS_ROW_COUNT = 200;
 const DIAGNOSIS_PANEL_WIDTH = 26;
 const BREAKDOWN_PANEL_HEIGHT = 10;
@@ -99,6 +99,32 @@ export function calculateProcessViewportRows(panelHeight: number): number {
   }
 
   return Math.max(1, Math.floor(panelHeight) - PROCESS_PANEL_STATIC_ROWS);
+}
+
+export function calculateResponsiveLayout(terminalHeight: number): {
+  bodyHeight: number;
+  showBreakdown: boolean;
+  showEventLog: boolean;
+} {
+  const height = Number.isFinite(terminalHeight) ? Math.max(0, Math.floor(terminalHeight)) : 0;
+  const baseRows = ROOT_VERTICAL_PADDING_ROWS + HEADER_PANEL_HEIGHT + FOOTER_PANEL_HEIGHT;
+  const mediumLayoutRows = baseRows + BREAKDOWN_PANEL_HEIGHT + 3;
+  const fullLayoutRows = baseRows + BREAKDOWN_PANEL_HEIGHT + EVENT_PANEL_HEIGHT + 4;
+  const showBreakdown = height >= mediumLayoutRows + MIN_BODY_PANEL_HEIGHT;
+  const showEventLog = height >= fullLayoutRows + MIN_BODY_PANEL_HEIGHT;
+  const visiblePanelCount = 3 + Number(showBreakdown) + Number(showEventLog);
+  const fixedRows =
+    baseRows +
+    (showBreakdown ? BREAKDOWN_PANEL_HEIGHT : 0) +
+    (showEventLog ? EVENT_PANEL_HEIGHT : 0) +
+    visiblePanelCount -
+    1;
+
+  return {
+    bodyHeight: Math.max(1, height - fixedRows),
+    showBreakdown,
+    showEventLog,
+  };
 }
 
 export function formatBreakdownTableRow(label: string, rss: string, cpu: string, runtime: string): string {
@@ -195,6 +221,7 @@ export async function runPressureApp(options: RunPressureAppOptions): Promise<vo
     flexDirection: "row",
     gap: 1,
     flexGrow: 1,
+    flexBasis: 0,
   });
 
   const processPanel = new BoxRenderable(renderer, {
@@ -429,6 +456,10 @@ export async function runPressureApp(options: RunPressureAppOptions): Promise<vo
   }
 
   function render(): void {
+    const responsiveLayout = calculateResponsiveLayout(renderer.height || renderer.terminalHeight || process.stdout.rows || 40);
+    breakdownPanel.visible = responsiveLayout.showBreakdown;
+    eventPanel.visible = responsiveLayout.showEventLog;
+
     if (syncProcessRowRenderables()) {
       clampHighlight();
     }
@@ -459,14 +490,7 @@ export async function runPressureApp(options: RunPressureAppOptions): Promise<vo
 
   function estimateInitialProcessRowCount(): number {
     const rendererHeight = renderer.height || renderer.terminalHeight || process.stdout.rows || 40;
-    const fixedRows =
-      ROOT_VERTICAL_PADDING_ROWS +
-      ROOT_VERTICAL_GAP_ROWS +
-      HEADER_PANEL_HEIGHT +
-      BREAKDOWN_PANEL_HEIGHT +
-      EVENT_PANEL_HEIGHT +
-      FOOTER_PANEL_HEIGHT;
-    return calculateProcessViewportRows(rendererHeight - fixedRows);
+    return calculateProcessViewportRows(calculateResponsiveLayout(rendererHeight).bodyHeight);
   }
 
   function getProcessRowCapacity(): number {
