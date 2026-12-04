@@ -52,26 +52,15 @@ This is an early OSS prototype. The UI and command surface are real, but lightwe
 
 ## Install
 
-Requirements:
+On macOS (Apple Silicon or Intel), install the standalone binary:
 
-- macOS
-- Bun
-- Zig
-
-Run without installing globally:
-
-```bash
-bunx @charlesrhoward/pressure
+```sh
+curl --proto '=https' --tlsv1.2 -fsSL https://pressure-releases.hvm-strategies.workers.dev/install.sh | sh
 ```
 
-Or install the CLI globally:
+The installer verifies the binary's SHA-256 digest and places it in `~/.local/bin`. Add that directory to your `PATH` if needed. To choose a different directory, set `PRESSURE_INSTALL_DIR` for the installer.
 
-```bash
-bun add -g @charlesrhoward/pressure
-pressure
-```
-
-From a source checkout:
+No Bun or Zig installation is required for the standalone binary. To run from a source checkout instead, install Bun and run:
 
 ```bash
 bun install
@@ -217,6 +206,19 @@ Architecture notes:
 - `vmmap` can fail for processes the current user cannot inspect
 - The lightweight collector avoids fabricating private memory values when macOS does not expose a cheap exact counter
 - Pressure is diagnostic tooling, not proof of a confirmed leak
+
+## Releases
+
+Successful pushes to `main` build Apple Silicon and Intel binaries, publish them to the `pressure-releases` Cloudflare R2 bucket, and update the curl installer. Each binary URL contains its SHA-256 digest, so previously published releases remain available for rollback. The release job requires a `CLOUDFLARE_API_TOKEN` GitHub Actions secret with permission to deploy the Worker and write to the bucket.
+
+To publish a local build with Wrangler 4 on your `PATH`, run:
+
+```sh
+bun install --frozen-lockfile --cpu '*' --os darwin
+bun run build:release
+wrangler deploy --config release/worker/wrangler.jsonc
+bun run release:publish
+```
 
 ## Contributing
 

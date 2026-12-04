@@ -51,3 +51,49 @@ jobs:
 
       - name: Verify package contents
         run: bun pm pack --dry-run
+
+  release:
+    name: Build and publish binaries
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: macos-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun ci
+
+      - name: Install macOS native dependencies
+        run: bun install --frozen-lockfile --cpu '*' --os darwin
+
+      - name: Install Wrangler
+        run: npm install --global wrangler@4.171.0
+
+      - name: Build release binaries
+        run: bun run build:release
+
+      - name: Smoke test Apple Silicon binary
+        run: dist/aarch64-apple-darwin/pressure --help
+
+      - name: Deploy download Worker
+        run: wrangler deploy --config release/worker/wrangler.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      - name: Publish binaries and installer
+        run: bun run release:publish
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      - name: Verify curl installation
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://pressure-releases.hvm-strategies.workers.dev/install.sh | PRESSURE_INSTALL_DIR="$RUNNER_TEMP/pressure-bin" sh
+          "$RUNNER_TEMP/pressure-bin/pressure" --help

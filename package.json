@@ -42,7 +42,9 @@
     "dev": "bun run src/index.ts --mock",
     "start": "bun run src/index.ts",
     "test": "bun test",
-    "typecheck": "bunx tsc --noEmit"
+    "typecheck": "bunx tsc --noEmit",
+    "build:release": "sh release/build.sh",
+    "release:publish": "python3 release/publish.py dist"
   },
   "dependencies": {
     "@opentui/core": "^0.1.102"

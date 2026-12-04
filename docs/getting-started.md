@@ -1,31 +1,18 @@
 # Getting Started
 
-This guide covers both the published Bun package and running Pressure from source.
-
-## Requirements
-
-- macOS
-- Bun
-- Zig
-
-Pressure uses OpenTUI for the terminal UI, and the current dependency surface is Bun-first.
+This guide covers the standalone macOS binary and running Pressure from source.
 
 ## Install
 
-Run without installing globally:
+On macOS (Apple Silicon or Intel), run:
 
-```bash
-bunx @charlesrhoward/pressure
+```sh
+curl --proto '=https' --tlsv1.2 -fsSL https://pressure-releases.hvm-strategies.workers.dev/install.sh | sh
 ```
 
-Or install the CLI globally:
+The standalone binary does not require Bun or Zig. The installer verifies its SHA-256 digest and installs it in `~/.local/bin`; set `PRESSURE_INSTALL_DIR` to use another directory.
 
-```bash
-bun add -g @charlesrhoward/pressure
-pressure
-```
-
-From a source checkout:
+Pressure uses OpenTUI for the terminal UI, and the source dependency surface is Bun-first. To run from a source checkout, install Bun and run:
 
 ```bash
 bun install
