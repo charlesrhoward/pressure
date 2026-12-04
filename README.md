@@ -83,34 +83,34 @@ bun run start
 Launch the TUI and pick a target from the process explorer:
 
 ```bash
-bun run start
+pressure
 ```
 
 Preselect a target app or PID:
 
 ```bash
-bun run start -- --app "Cursor"
-bun run start -- --pid 8421
+pressure --app "Cursor"
+pressure --pid 8421
 ```
 
 Record a Markdown report for a reproduction window:
 
 ```bash
-bun run start -- report --pid 8421 --record 30s --format markdown --output report.md
+pressure report --pid 8421 --record 30s --format markdown --output report.md
 ```
 
 Record a CSV trace for leak debugging:
 
 ```bash
-bun run start -- monitor --pid 8421 --record 10m --sample 1000 --output /tmp/app-leak-trace.csv
+pressure monitor --pid 8421 --record 10m --sample 1000 --output /tmp/app-leak-trace.csv
 ```
 
 Capture snapshots and compare them:
 
 ```bash
-bun run start -- snapshot --pid 8421 --output before.json
-bun run start -- snapshot --pid 8421 --output after.json
-bun run start -- diff --before before.json --after after.json --output diff.md
+pressure snapshot --pid 8421 --output before.json
+pressure snapshot --pid 8421 --output after.json
+pressure diff --before before.json --after after.json --output diff.md
 ```
 
 ## CLI Overview

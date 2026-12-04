@@ -23,33 +23,35 @@ bun install
 Start with mock mode to verify the UI works:
 
 ```bash
-bun run dev
+pressure --mock
 ```
 
 Then run the live collector:
 
 ```bash
-bun run start
+pressure
 ```
+
+From a source checkout, the equivalent commands are `bun run dev` and `bun run start`.
 
 ## Select a Target
 
 You can open the TUI with no target and pick one interactively:
 
 ```bash
-bun run start
+pressure
 ```
 
 Or preselect by app name:
 
 ```bash
-bun run start -- --app "Cursor"
+pressure --app "Cursor"
 ```
 
 Or by PID:
 
 ```bash
-bun run start -- --pid 8421
+pressure --pid 8421
 ```
 
 ## First Useful Exports
@@ -57,26 +59,26 @@ bun run start -- --pid 8421
 Create a quick report:
 
 ```bash
-bun run start -- report --pid 8421 --record 30s --output report.md
+pressure report --pid 8421 --record 30s --output report.md
 ```
 
 Create a CSV trace:
 
 ```bash
-bun run start -- monitor --pid 8421 --record 5m --sample 1000 --output trace.csv
+pressure monitor --pid 8421 --record 5m --sample 1000 --output trace.csv
 ```
 
 Capture snapshots:
 
 ```bash
-bun run start -- snapshot --pid 8421 --output before.json
-bun run start -- snapshot --pid 8421 --output after.json
+pressure snapshot --pid 8421 --output before.json
+pressure snapshot --pid 8421 --output after.json
 ```
 
 Diff them:
 
 ```bash
-bun run start -- diff --before before.json --after after.json --output diff.md
+pressure diff --before before.json --after after.json --output diff.md
 ```
 
 ## When To Use Which Export

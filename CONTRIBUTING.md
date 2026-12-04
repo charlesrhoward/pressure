@@ -55,6 +55,17 @@ bun run src/index.ts --help
 bun pm pack --dry-run
 ```
 
+To verify the standalone release builds on macOS:
+
+```bash
+bun install --frozen-lockfile --cpu '*' --os darwin
+bun run build:release
+dist/aarch64-apple-darwin/pressure --help
+dist/x86_64-apple-darwin/pressure --help
+```
+
+Successful `main` pushes publish these binaries and the curl installer through Cloudflare. See the release instructions in `README.md` for manual publishing and rollback details.
+
 ## Contribution Areas
 
 High-value contributions:
