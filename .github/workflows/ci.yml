@@ -95,5 +95,5 @@ jobs:
 
       - name: Verify curl installation
         run: |
-          curl --proto '=https' --tlsv1.2 -fsSL https://pressure-releases.hvm-strategies.workers.dev/install.sh | PRESSURE_INSTALL_DIR="$RUNNER_TEMP/pressure-bin" sh
+          curl --proto '=https' --tlsv1.2 -fsSL https://pressure.sh/install.sh | PRESSURE_INSTALL_DIR="$RUNNER_TEMP/pressure-bin" sh
           "$RUNNER_TEMP/pressure-bin/pressure" --help

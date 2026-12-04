@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 
 HERE = Path(__file__).resolve().parent
-ORIGIN = "https://pressure-releases.hvm-strategies.workers.dev"
+ORIGIN = "https://pressure.sh"
 TARGETS = (
     "aarch64-apple-darwin",
     "x86_64-apple-darwin",
