@@ -1,6 +1,6 @@
 {
   "name": "@charlesrhoward/pressure",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Terminal-native memory investigation for macOS apps.",
   "license": "MIT",
   "type": "module",
@@ -42,7 +42,9 @@
     "dev": "bun run src/index.ts --mock",
     "start": "bun run src/index.ts",
     "test": "bun test",
-    "typecheck": "bunx tsc --noEmit"
+    "typecheck": "bunx tsc --noEmit",
+    "build:release": "sh release/build.sh",
+    "release:publish": "python3 release/publish.py dist"
   },
   "dependencies": {
     "@opentui/core": "^0.5.1"

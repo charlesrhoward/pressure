@@ -1,0 +1,41 @@
+#!/bin/sh
+# Keep installation inside a function so an interrupted download cannot run a partial install.
+install_pressure() (
+    set -eu
+    system=$(uname -s)
+    machine=$(uname -m)
+    case "$system/$machine" in
+        Darwin/arm64)  target=aarch64-apple-darwin; digest=@aarch64-apple-darwin@ ;;
+        Darwin/x86_64) target=x86_64-apple-darwin; digest=@x86_64-apple-darwin@ ;;
+        *) echo "Unsupported platform: $system/$machine" >&2; exit 1 ;;
+    esac
+
+    bindir=${PRESSURE_INSTALL_DIR:-"$HOME/.local/bin"}
+    mkdir -p "$bindir"
+    if [ -d "$bindir/pressure" ]; then
+        echo "Cannot replace directory $bindir/pressure" >&2
+        exit 1
+    fi
+    tmp=$(mktemp "$bindir/.pressure.XXXXXXXX")
+    trap 'rm -f "$tmp"' EXIT
+    trap 'exit 1' HUP INT TERM
+    curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL \
+        "https://pressure.sh/bin/$digest/pressure-$target" -o "$tmp"
+    if command -v sha256sum >/dev/null 2>&1; then
+        actual=$(sha256sum < "$tmp")
+    else
+        actual=$(shasum -a 256 < "$tmp")
+    fi
+    if [ "${actual%% *}" != "$digest" ]; then
+        echo "Checksum mismatch for pressure-$target" >&2
+        exit 1
+    fi
+    chmod 755 "$tmp"
+    mv -f "$tmp" "$bindir/pressure"
+    printf 'Installed %s\n' "$bindir/pressure"
+    case ":${PATH:-}:" in
+        *":$bindir:"*) ;;
+        *) printf 'Add %s to your PATH to run pressure from any directory.\n' "$bindir" ;;
+    esac
+)
+install_pressure

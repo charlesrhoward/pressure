@@ -1,0 +1,10 @@
+{
+  "name": "pressure-releases",
+  "account_id": "08ed25641c3f7529c7fa976172b8175b",
+  "main": "index.js",
+  "compatibility_date": "2026-02-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "r2_buckets": [{ "binding": "RELEASES", "bucket_name": "pressure-releases" }],
+  "routes": [{ "pattern": "pressure.sh", "custom_domain": true }]
+}
