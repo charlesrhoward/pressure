@@ -55,7 +55,7 @@ This is an early OSS prototype. The UI and command surface are real, but lightwe
 On macOS (Apple Silicon or Intel), install the standalone binary:
 
 ```sh
-curl --proto '=https' --tlsv1.2 -fsSL https://pressure.sh/install.sh | sh
+curl --proto '=https' --tlsv1.2 -fsSL https://pressure-releases.hvm-strategies.workers.dev/install.sh | sh
 ```
 
 The installer verifies the binary's SHA-256 digest and places it in `~/.local/bin`. Add that directory to your `PATH` if needed. To choose a different directory, set `PRESSURE_INSTALL_DIR` for the installer.
