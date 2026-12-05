@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
+    locale: "en_US",
     url: "/",
     siteName: "Pressure",
     title: "Pressure — Find the pressure.",
