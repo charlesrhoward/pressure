@@ -6,5 +6,5 @@
   "workers_dev": true,
   "preview_urls": false,
   "r2_buckets": [{ "binding": "RELEASES", "bucket_name": "pressure-releases" }],
-  "routes": [{ "pattern": "pressure.sh", "custom_domain": true }]
+  "routes": []
 }
